@@ -1,0 +1,116 @@
+---
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = 'ANTAO | Branding Drone Components Going Global',
+	description = 'ANTAO supplies cost-effective branding drone components for Agras platforms — autopilot, link and controller, propulsion systems and gimbal cameras.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="theme-color" content="#10233f" />
+		<meta name="description" content={description} />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+			rel="stylesheet"
+		/>
+		<title>{title}</title>
+	</head>
+	<body>
+		<slot />
+	</body>
+</html>
+
+<style is:global>
+	:root {
+		--navy: #10233f;
+		--navy-deep: #0b1a30;
+		--ink: #16202e;
+		--muted: #5a6779;
+		--line: #dce3ec;
+		--bg: #f4f6f9;
+		--accent: #192cd7;
+		--accent-dark: #b94212;
+		--font-sans:
+			'Manrope', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial,
+			sans-serif;
+		--font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+		--container: 1200px;
+	}
+
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+
+	html {
+		scroll-behavior: smooth;
+	}
+
+	body {
+		margin: 0;
+		font-family: var(--font-sans);
+		color: var(--ink);
+		background: #fff;
+		line-height: 1.6;
+		-webkit-font-smoothing: antialiased;
+	}
+
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	a:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
+	}
+
+	.container {
+		width: min(100% - 48px, var(--container));
+		margin-inline: auto;
+	}
+
+	.brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		flex-shrink: 0;
+		font-size: 1.05rem;
+		font-weight: 800;
+		letter-spacing: 0.14em;
+		color: var(--navy);
+	}
+
+	.brand-logo {
+		display: block;
+		width: auto;
+		height: 42px;
+		flex-shrink: 0;
+	}
+
+	@media (max-width: 620px) {
+		.container {
+			width: min(100% - 32px, var(--container));
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
+	}
+</style>

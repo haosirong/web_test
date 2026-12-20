@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+---
+
+<footer class="site-footer" id="contact">
+	<div class="container footer-inner">
+		<a class="brand brand-footer" href="/" aria-label="ANTAO home">
+			<Image
+				class="brand-logo"
+				src={logo}
+				alt="ANTAO logo"
+				widths={[48, 96, 192]}
+				sizes="44px"
+				loading="lazy"
+			/>
+			<span class="brand-word">ANTAO</span>
+		</a>
+		<p class="footer-tagline">Branding Drone Components Going Global</p>
+	</div>
+</footer>
+
+<style>
+	.site-footer {
+		background: var(--navy-deep);
+		border-top: 1px solid #1a3254;
+		color: #fff;
+		scroll-margin-top: 72px;
+	}
+
+	.footer-inner {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 14px 32px;
+		padding: 34px 0;
+	}
+
+	.brand-footer {
+		color: #fff;
+	}
+
+	.footer-tagline {
+		margin: 0;
+		font-size: 0.9rem;
+		color: rgba(226, 235, 246, 0.68);
+	}
+
+	@media (max-width: 620px) {
+		.footer-inner {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+	}
+</style>
