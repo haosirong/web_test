@@ -186,6 +186,13 @@ export default {
 	async fetch(request: Request, env: Env): Promise<Response> {
 		const url = new URL(request.url);
 
+		if (url.hostname === 'www.antao-smart.com') {
+			return Response.redirect(
+				`https://antao-smart.com${url.pathname}${url.search}`,
+				301,
+			);
+		}
+
 		if (url.pathname === '/api/inquiry') {
 			return handleInquiry(request, env, url);
 		}

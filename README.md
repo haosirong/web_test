@@ -46,7 +46,8 @@ npm run deploy
 
 The custom domains `antao-smart.com` and `www.antao-smart.com` are declared
 in the Wrangler configuration. Cloudflare creates the DNS records and TLS
-certificates for these Custom Domains.
+certificates for these Custom Domains. The Worker issues a 301 redirect from
+`www.antao-smart.com` to the canonical `https://antao-smart.com` URL.
 
 ### Inquiry email
 
