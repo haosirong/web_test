@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+	title="Privacy Notice | ANTAO"
+	description="How ANTAO uses the information you submit through the antao-smart.com inquiry form."
+>
+	<SiteHeader />
+
+	<main>
+		<section class="legal">
+			<div class="container legal-inner">
+				<p class="kicker">Legal</p>
+				<h1>Privacy notice</h1>
+				<p class="updated">Last updated: 24 December 2026</p>
+
+				<p>
+					This notice explains how ANTAO handles personal information submitted through
+					the inquiry form on antao-smart.com.
+				</p>
+
+				<h2>What we collect</h2>
+				<p>
+					When you submit an inquiry, we receive the name, email address, country and
+					message you provide, plus any company name, phone or WhatsApp number, product
+					details and quantity you choose to add. We also receive basic context about
+					the page and campaign that led to your inquiry.
+				</p>
+
+				<h2>How we use it</h2>
+				<p>
+					We use your information to respond to your inquiry, discuss the products you
+					asked about and keep the related business correspondence. We do not sell your
+					personal information.
+				</p>
+
+				<h2>Who processes it</h2>
+				<p>
+					This site is hosted on Cloudflare. Inquiry notifications are delivered through
+					Cloudflare Email Service. Cloudflare processes this information on our behalf.
+					When you choose to contact us through WhatsApp, WhatsApp's own privacy terms
+					apply.
+				</p>
+
+				<h2>How long we keep it</h2>
+				<p>
+					We keep inquiry details only for as long as needed to respond and maintain
+					relevant business records.
+				</p>
+
+				<h2>Your choices</h2>
+				<p>
+					You can ask us to access, correct or delete the information you submitted by
+					emailing <a href={`mailto:${site.email}`}>{site.email}</a>.
+				</p>
+
+				<h2>Contact</h2>
+				<p>
+					For privacy questions, email <a href={`mailto:${site.email}`}>{site.email}</a>.
+				</p>
+			</div>
+		</section>
+	</main>
+
+	<SiteFooter />
+</BaseLayout>
+
+<style>
+	.legal {
+		padding: clamp(52px, 7vw, 84px) 0 clamp(64px, 8vw, 100px);
+		background: #fff;
+	}
+
+	.legal-inner {
+		max-width: 760px;
+	}
+
+	.kicker {
+		margin: 0 0 14px;
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		font-weight: 500;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+		color: var(--accent);
+	}
+
+	.legal h1 {
+		margin: 0;
+		font-size: clamp(2rem, 4vw, 3rem);
+		font-weight: 800;
+		line-height: 1.1;
+		letter-spacing: -0.03em;
+		color: var(--navy);
+	}
+
+	.updated {
+		margin: 12px 0 32px;
+		font-family: var(--font-mono);
+		font-size: 0.73rem;
+		color: var(--muted);
+	}
+
+	.legal p {
+		margin: 0 0 16px;
+		font-size: 0.95rem;
+		line-height: 1.75;
+		color: var(--muted);
+	}
+
+	.legal h2 {
+		margin: 32px 0 8px;
+		font-size: 1.2rem;
+		font-weight: 750;
+		letter-spacing: -0.01em;
+		color: var(--navy);
+	}
+
+	.legal a {
+		color: var(--accent);
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+</style>

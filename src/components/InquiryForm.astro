@@ -1,0 +1,558 @@
+---
+import { inquirySubjects, type InquirySubject } from '../data/products';
+import { mailtoHref, site, whatsappHref } from '../data/site';
+
+const serializedSubjects = JSON.stringify(
+	inquirySubjects.map(({ kind, slug, label }: InquirySubject) => ({ kind, slug, label })),
+);
+---
+
+<div class="inquiry-card">
+	<div class="enquiry-context" id="enquiry-context" hidden>
+		<p class="enquiry-context-label">Enquiry about</p>
+		<p class="enquiry-context-value" id="enquiry-context-value"></p>
+	</div>
+
+	<p class="required-note">
+		Fields marked <span aria-hidden="true">*</span> are required.
+	</p>
+
+	<form
+		id="inquiry-form"
+		action="/api/inquiry"
+		method="post"
+		novalidate
+		data-inquiry-subjects={serializedSubjects}
+	>
+		<div class="field-grid">
+			<label class="field">
+				<span>Name <span class="required" aria-hidden="true">*</span></span>
+				<input
+					name="name"
+					type="text"
+					autocomplete="name"
+					maxlength="120"
+					required
+				/>
+			</label>
+
+			<label class="field">
+				<span>Email <span class="required" aria-hidden="true">*</span></span>
+				<input
+					name="email"
+					type="email"
+					autocomplete="email"
+					inputmode="email"
+					maxlength="254"
+					required
+				/>
+			</label>
+
+			<label class="field">
+				<span>Country <span class="required" aria-hidden="true">*</span></span>
+				<input
+					name="country"
+					type="text"
+					autocomplete="country-name"
+					maxlength="100"
+					placeholder="Where should we ship?"
+					required
+				/>
+			</label>
+
+			<label class="field">
+				<span>Company <span class="optional">(optional)</span></span>
+				<input
+					name="company"
+					type="text"
+					autocomplete="organization"
+					maxlength="160"
+				/>
+			</label>
+
+			<label class="field">
+				<span>WhatsApp or phone <span class="optional">(optional)</span></span>
+				<input
+					name="phone"
+					type="tel"
+					autocomplete="tel"
+					inputmode="tel"
+					maxlength="60"
+				/>
+			</label>
+
+			<label class="field">
+				<span>Product or model <span class="optional">(optional)</span></span>
+				<input
+					name="product"
+					id="product-field"
+					type="text"
+					maxlength="160"
+					placeholder="e.g. VK V9 Flight Controller"
+				/>
+			</label>
+
+			<label class="field field-quantity">
+				<span>Quantity <span class="optional">(optional)</span></span>
+				<input name="quantity" type="text" maxlength="80" placeholder="e.g. 2 sets / 50 pcs" />
+			</label>
+
+			<label class="field field-full">
+				<span>Message <span class="required" aria-hidden="true">*</span></span>
+				<textarea
+					name="message"
+					rows="6"
+					maxlength="5000"
+					placeholder="Tell us your drone model, the part you need, or the question you want us to answer."
+					required></textarea>
+			</label>
+		</div>
+
+		<div class="form-trap" aria-hidden="true">
+			<label>
+				Leave this field empty
+				<input name="website" type="text" tabindex="-1" autocomplete="off" />
+			</label>
+		</div>
+
+		<input type="hidden" name="subjectKind" id="subject-kind" />
+		<input type="hidden" name="subjectSlug" id="subject-slug" />
+		<input type="hidden" name="sourcePage" id="source-page" />
+		<input type="hidden" name="landingPage" id="landing-page" />
+		<input type="hidden" name="utmSource" id="utm-source" />
+		<input type="hidden" name="utmMedium" id="utm-medium" />
+		<input type="hidden" name="utmCampaign" id="utm-campaign" />
+		<input type="hidden" name="utmTerm" id="utm-term" />
+		<input type="hidden" name="utmContent" id="utm-content" />
+
+		<div class="form-error" id="form-error" role="alert" tabindex="-1" hidden>
+			<p class="form-error-title" id="form-error-title">We couldn't send your inquiry.</p>
+			<p>
+				Please try again. You can also
+				<a href={mailtoHref()}>email {site.email}</a>
+				or
+				<a href={whatsappHref()} target="_blank" rel="noopener noreferrer">message us on WhatsApp</a>.
+			</p>
+		</div>
+
+		<div class="form-actions">
+			<button class="submit-button" id="inquiry-submit" type="submit">Send inquiry</button>
+			<p class="form-caption">
+				We use these details only to respond to your inquiry.{' '}
+				<a href="/privacy/">Read our privacy notice</a>.
+			</p>
+		</div>
+	</form>
+
+	<noscript>
+		<style is:inline>
+			#inquiry-form {
+				display: none;
+			}
+		</style>
+		<p class="no-script">
+			The inquiry form needs JavaScript. Please
+			<a href={mailtoHref()}>email {site.email}</a>
+			or
+			<a href={whatsappHref()} target="_blank" rel="noopener noreferrer">message us on WhatsApp</a>.
+		</p>
+	</noscript>
+</div>
+
+<style>
+	.inquiry-card {
+		padding: clamp(24px, 3.2vw, 40px);
+		border: 1px solid var(--line);
+		border-radius: 8px;
+		background: #fff;
+		box-shadow: 0 18px 44px -36px rgba(16, 35, 63, 0.45);
+	}
+
+	.enquiry-context {
+		margin-bottom: 22px;
+		padding: 13px 16px;
+		border-left: 3px solid var(--accent);
+		background: #f0f4ff;
+	}
+
+	.enquiry-context-label {
+		margin: 0 0 2px;
+		font-family: var(--font-mono);
+		font-size: 0.65rem;
+		font-weight: 500;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--accent);
+	}
+
+	.enquiry-context-value {
+		margin: 0;
+		font-size: 0.95rem;
+		font-weight: 700;
+		color: var(--navy);
+	}
+
+	.required-note {
+		margin: 0 0 22px;
+		font-size: 0.78rem;
+		color: var(--muted);
+	}
+
+	.required {
+		color: #b94212;
+	}
+
+	.optional {
+		font-weight: 400;
+		color: #7b8695;
+	}
+
+	.field-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: 19px 18px;
+	}
+
+	.field {
+		display: flex;
+		min-width: 0;
+		flex-direction: column;
+		gap: 7px;
+		font-size: 0.82rem;
+		font-weight: 650;
+		line-height: 1.4;
+		color: var(--navy);
+	}
+
+	.field-full {
+		grid-column: 1 / -1;
+	}
+
+	.field-quantity {
+		max-width: 300px;
+	}
+
+	.field input,
+	.field textarea {
+		width: 100%;
+		min-height: 46px;
+		padding: 10px 12px;
+		border: 1px solid #c6d0dd;
+		border-radius: 4px;
+		background: #fff;
+		color: var(--ink);
+		font: inherit;
+		font-size: 0.92rem;
+		font-weight: 400;
+		line-height: 1.45;
+		transition:
+			border-color 0.16s ease,
+			box-shadow 0.16s ease;
+	}
+
+	.field textarea {
+		min-height: 148px;
+		resize: vertical;
+	}
+
+	.field input::placeholder,
+	.field textarea::placeholder {
+		color: #8a95a5;
+	}
+
+	.field input:focus,
+	.field textarea:focus {
+		outline: 2px solid var(--accent);
+		outline-offset: 1px;
+		border-color: var(--accent);
+	}
+
+	.form-trap {
+		position: absolute;
+		left: -10000px;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+	}
+
+	.form-error {
+		margin-top: 20px;
+		padding: 14px 16px;
+		border: 1px solid #e7b7a5;
+		border-left: 3px solid #b94212;
+		border-radius: 4px;
+		background: #fff7f1;
+		font-size: 0.88rem;
+		color: #5c2614;
+	}
+
+	.form-error p {
+		margin: 0;
+	}
+
+	.form-error-title {
+		margin-bottom: 4px !important;
+		font-weight: 700;
+	}
+
+	.form-error a {
+		font-weight: 650;
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+
+	.form-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 14px 20px;
+		margin-top: 24px;
+	}
+
+	.submit-button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		height: 48px;
+		padding: 0 26px;
+		border: 0;
+		border-radius: 3px;
+		background: var(--accent);
+		color: #fff;
+		font: inherit;
+		font-size: 0.92rem;
+		font-weight: 700;
+		cursor: pointer;
+		transition: background-color 0.18s ease;
+	}
+
+	.submit-button:hover {
+		background: var(--accent-dark);
+	}
+
+	.submit-button:disabled {
+		opacity: 0.66;
+		cursor: wait;
+	}
+
+	.form-caption {
+		max-width: 42ch;
+		margin: 0;
+		font-size: 0.76rem;
+		line-height: 1.5;
+		color: var(--muted);
+	}
+
+	.form-caption a {
+		color: var(--accent);
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+
+	.no-script {
+		margin: 20px 0 0;
+		padding: 14px 16px;
+		border: 1px solid var(--line);
+		background: var(--bg);
+		font-size: 0.9rem;
+	}
+
+	.no-script a {
+		color: var(--accent);
+		text-decoration: underline;
+	}
+
+	@media (max-width: 620px) {
+		.inquiry-card {
+			padding: 22px 18px;
+		}
+
+		.field-grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.field-full {
+			grid-column: auto;
+		}
+
+		.field-quantity {
+			max-width: none;
+		}
+
+		.form-actions {
+			align-items: flex-start;
+			flex-direction: column;
+		}
+
+		.submit-button {
+			width: 100%;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.field input,
+		.field textarea,
+		.submit-button {
+			transition: none;
+		}
+	}
+</style>
+
+<script>
+	type InquirySubjectOption = {
+		kind: 'product' | 'category';
+		slug: string;
+		label: string;
+	};
+
+	const form = document.getElementById('inquiry-form') as HTMLFormElement | null;
+
+	if (form) {
+		const submitButton = document.getElementById('inquiry-submit') as HTMLButtonElement;
+		const submitLabel = submitButton.textContent || 'Send inquiry';
+		const errorBox = document.getElementById('form-error') as HTMLDivElement;
+		const errorTitle = document.getElementById('form-error-title') as HTMLParagraphElement;
+		const context = document.getElementById('enquiry-context') as HTMLDivElement;
+		const contextValue = document.getElementById('enquiry-context-value') as HTMLParagraphElement;
+		const productField = form.elements.namedItem('product') as HTMLInputElement;
+		const subjectKind = form.elements.namedItem('subjectKind') as HTMLInputElement;
+		const subjectSlug = form.elements.namedItem('subjectSlug') as HTMLInputElement;
+		const startedAt = Date.now();
+
+		let subjects: InquirySubjectOption[] = [];
+
+		try {
+			subjects = JSON.parse(form.dataset.inquirySubjects || '[]');
+		} catch {
+			subjects = [];
+		}
+
+		const query = new URLSearchParams(window.location.search);
+		const requestedKind = query.has('product')
+			? 'product'
+			: query.has('category')
+				? 'category'
+				: '';
+		const requestedSlug = query.get('product') || query.get('category');
+		const subject = subjects.find(
+			(item) => item.kind === requestedKind && item.slug === requestedSlug,
+		);
+
+		if (subject) {
+			productField.value = subject.label;
+			subjectKind.value = subject.kind;
+			subjectSlug.value = subject.slug;
+			contextValue.textContent = subject.label;
+			context.hidden = false;
+		}
+
+		let attribution: Record<string, unknown> = {};
+
+		try {
+			const stored = JSON.parse(sessionStorage.getItem('antao-attribution') || '{}');
+			if (stored && typeof stored === 'object' && !Array.isArray(stored)) {
+				attribution = stored;
+			}
+		} catch {}
+
+		const utmFields: Record<string, string> = {
+			utmSource: 'utm_source',
+			utmMedium: 'utm_medium',
+			utmCampaign: 'utm_campaign',
+			utmTerm: 'utm_term',
+			utmContent: 'utm_content',
+		};
+
+		for (const [fieldName, queryName] of Object.entries(utmFields)) {
+			const input = form.elements.namedItem(fieldName) as HTMLInputElement | null;
+			const storedValue = attribution[queryName];
+			const value =
+				typeof storedValue === 'string' && storedValue
+					? storedValue
+					: query.get(queryName);
+
+			if (input && value) {
+				input.value = value.slice(0, 200);
+			}
+		}
+
+		const landingPage = form.elements.namedItem('landingPage') as HTMLInputElement;
+		if (typeof attribution.landingPage === 'string') {
+			landingPage.value = attribution.landingPage.slice(0, 500);
+		} else {
+			landingPage.value = window.location.pathname;
+		}
+
+		const sourcePage = form.elements.namedItem('sourcePage') as HTMLInputElement;
+		let previousPath = window.location.pathname;
+
+		try {
+			if (document.referrer) {
+				const referrer = new URL(document.referrer);
+				if (referrer.origin === window.location.origin) {
+					previousPath = referrer.pathname;
+				}
+			}
+		} catch {}
+
+		sourcePage.value = previousPath;
+
+		productField.addEventListener('input', () => {
+			if (subject && productField.value !== subject.label) {
+				subjectKind.value = '';
+				subjectSlug.value = '';
+				context.hidden = true;
+			}
+		});
+
+		form.addEventListener('submit', async (event) => {
+			event.preventDefault();
+
+			if (!form.reportValidity()) {
+				return;
+			}
+
+			errorBox.hidden = true;
+			submitButton.disabled = true;
+			submitButton.textContent = 'Sending…';
+			form.setAttribute('aria-busy', 'true');
+
+			try {
+				const formData = new FormData(form);
+				const payload = Object.fromEntries(formData.entries());
+				payload.formElapsedMs = String(Date.now() - startedAt);
+
+				const response = await fetch(form.action, {
+					method: 'POST',
+					headers: {
+						Accept: 'application/json',
+						'Content-Type': 'application/json',
+					},
+					body: JSON.stringify(payload),
+				});
+
+				const result = await response.json().catch(() => null);
+
+				if (!response.ok || !result?.ok) {
+					errorTitle.textContent =
+						result?.error === 'TOO_FAST'
+							? 'Please wait a moment and try again.'
+							: "We couldn't send your inquiry.";
+					errorBox.hidden = false;
+					errorBox.focus();
+					return;
+				}
+
+				window.location.assign('/thank-you/');
+			} catch {
+				errorTitle.textContent = "We couldn't send your inquiry.";
+				errorBox.hidden = false;
+				errorBox.focus();
+			} finally {
+				submitButton.disabled = false;
+				submitButton.textContent = submitLabel;
+				form.removeAttribute('aria-busy');
+			}
+		});
+	}
+</script>

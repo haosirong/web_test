@@ -1,0 +1,168 @@
+---
+export interface SpecItem {
+	label: string;
+	value: string;
+}
+
+interface Props {
+	title?: string;
+	headers?: string[];
+	items: (SpecItem | null)[];
+	class?: string;
+}
+
+const { title, headers, items, class: className } = Astro.props;
+
+const rows: [SpecItem | null, SpecItem | null][] = [];
+for (let i = 0; i < items.length; i += 2) {
+	rows.push([items[i] ?? null, items[i + 1] ?? null]);
+}
+---
+
+<div class:list={['spec-table-wrap', className]}>
+	{title && <h3 class="spec-table-title">{title}</h3>}
+	<table class="spec-table">
+		<colgroup>
+			<col class="col-label" />
+			<col class="col-value" />
+			<col class="col-label" />
+			<col class="col-value" />
+		</colgroup>
+		{
+			headers && (
+				<thead>
+					<tr>
+						{headers.map((heading) => (
+							<th scope="col">{heading}</th>
+						))}
+					</tr>
+				</thead>
+			)
+		}
+		<tbody>
+			{
+				rows.map(([left, right]) => (
+					<tr>
+						{left ? (
+							<>
+								<th scope="row">{left.label}</th>
+								<td>{left.value}</td>
+							</>
+						) : (
+							<>
+								<td class="empty" />
+								<td class="empty" />
+							</>
+						)}
+						{right ? (
+							<>
+								<th scope="row">{right.label}</th>
+								<td>{right.value}</td>
+							</>
+						) : (
+							<>
+								<td class="empty" />
+								<td class="empty" />
+							</>
+						)}
+					</tr>
+				))
+			}
+		</tbody>
+	</table>
+</div>
+
+<style>
+	.spec-table-wrap {
+		max-width: 100%;
+		overflow: hidden;
+		border-radius: 4px;
+	}
+
+	.spec-table-title {
+		margin: 0 0 12px;
+		font-size: 1rem;
+		font-weight: 600;
+		color: var(--ink);
+	}
+
+	.spec-table {
+		width: 100%;
+		border-collapse: collapse;
+		text-align: left;
+	}
+
+	.col-label {
+		width: 22%;
+	}
+
+	.col-value {
+		width: 28%;
+	}
+
+	.spec-table tbody tr:nth-child(odd) {
+		background: #f2f4f7;
+	}
+
+	.spec-table tbody tr:nth-child(even) {
+		background: #fff;
+	}
+
+	.spec-table th,
+	.spec-table td {
+		padding: 13px 16px;
+		vertical-align: middle;
+		font-size: 0.92rem;
+		line-height: 1.45;
+	}
+
+	.spec-table tbody th {
+		font-weight: 500;
+		color: var(--muted);
+	}
+
+	.spec-table tbody td {
+		font-weight: 700;
+		color: #111827;
+	}
+
+	.spec-table thead th {
+		padding: 11px 16px;
+		background: var(--navy);
+		font-size: 0.8rem;
+		font-weight: 700;
+		letter-spacing: 0.02em;
+		color: #fff;
+	}
+
+	.spec-table thead th + th {
+		border-left: 1px solid rgba(255, 255, 255, 0.14);
+	}
+
+	@media (max-width: 720px) {
+		.spec-table,
+		.spec-table tbody {
+			display: block;
+		}
+
+		.spec-table thead {
+			display: none;
+		}
+
+		.spec-table tr {
+			display: grid;
+			grid-template-columns: minmax(110px, 42%) minmax(0, 1fr);
+		}
+
+		.spec-table th,
+		.spec-table td {
+			display: block;
+			padding: 9px 12px;
+			font-size: 0.86rem;
+		}
+
+		.spec-table .empty {
+			display: none;
+		}
+	}
+</style>

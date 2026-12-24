@@ -1,13 +1,42 @@
 ---
+import type { ImageMetadata } from 'astro';
+import defaultOgImage from '../assets/banner-hero.webp';
+import { site } from '../data/site';
+
 interface Props {
 	title?: string;
 	description?: string;
+	image?: ImageMetadata;
+	noindex?: boolean;
+	structuredData?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
-	title = 'ANTAO | Branding Drone Components Going Global',
-	description = 'ANTAO supplies cost-effective branding drone components for Agras platforms — autopilot, link and controller, propulsion systems and gimbal cameras.',
+	title = 'ANTAO | Agras Drone Components & Technical Support',
+	description = 'ANTAO supplies autopilot, link and controller, propulsion, gimbal camera, power and spraying components for Agras-platform agricultural drones.',
+	image = defaultOgImage,
+	noindex = false,
+	structuredData,
 } = Astro.props;
+
+const baseUrl = Astro.site ?? new URL(site.url);
+const canonicalUrl = new URL(Astro.url.pathname, baseUrl).toString();
+const imageUrl = new URL(image.src, baseUrl).toString();
+const organization = {
+	'@context': 'https://schema.org',
+	'@type': 'Organization',
+	name: site.name,
+	url: site.url,
+	email: site.email,
+};
+const jsonLd = [
+	organization,
+	...(structuredData
+		? Array.isArray(structuredData)
+			? structuredData
+			: [structuredData]
+		: []),
+];
 ---
 
 <!doctype html>
@@ -20,6 +49,20 @@ const {
 		<meta name="generator" content={Astro.generator} />
 		<meta name="theme-color" content="#10233f" />
 		<meta name="description" content={description} />
+		<link rel="canonical" href={canonicalUrl} />
+		<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+		<meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="en_US" />
+		<meta property="og:site_name" content={site.name} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:image" content={imageUrl} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={imageUrl} />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
@@ -27,8 +70,49 @@ const {
 			rel="stylesheet"
 		/>
 		<title>{title}</title>
+		<script
+			type="application/ld+json"
+			set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')}
+		/>
 	</head>
 	<body>
+		<script is:inline>
+			(() => {
+				try {
+					const key = 'antao-attribution';
+					const params = new URLSearchParams(window.location.search);
+					const utmKeys = [
+						'utm_source',
+						'utm_medium',
+						'utm_campaign',
+						'utm_term',
+						'utm_content',
+					];
+					let stored = null;
+
+					try {
+						stored = JSON.parse(sessionStorage.getItem(key) || 'null');
+					} catch {}
+
+					const attribution =
+						stored && typeof stored === 'object' && !Array.isArray(stored)
+							? stored
+							: {
+									landingPage: window.location.pathname + window.location.search,
+									referrer: document.referrer || '',
+								};
+
+					for (const utmKey of utmKeys) {
+						const value = params.get(utmKey);
+						if (!attribution[utmKey] && value) {
+							attribution[utmKey] = value.slice(0, 200);
+						}
+					}
+
+					sessionStorage.setItem(key, JSON.stringify(attribution));
+				} catch {}
+			})();
+		</script>
 		<slot />
 	</body>
 </html>

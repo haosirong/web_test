@@ -4,6 +4,7 @@ import type { ImageMetadata } from 'astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import { categoryInquiryPath } from '../data/products';
 import bannerHero from '../assets/banner-hero.webp';
 import fcImage from '../assets/fc.jpg';
 import linkImage from '../assets/link.jpg';
@@ -11,6 +12,9 @@ import linkImage from '../assets/link.jpg';
 type Product = {
 	name: string;
 	anchor: string;
+	href: string;
+	eyebrow: string;
+	linkLabel: string;
 	description: string;
 	image?: ImageMetadata;
 	imageAlt?: string;
@@ -19,15 +23,21 @@ type Product = {
 
 const products: Product[] = [
 	{
-		name: 'AutoPilot',
+		name: 'VK V9 Flight Controller',
 		anchor: 'autopilot',
-		description: 'Flight control hardware for autonomous Agras platform builds.',
+		href: '/products/vk-v9/',
+		eyebrow: 'Autopilot · Featured product',
+		linkLabel: 'View VK V9 details',
+		description: 'V9-FMU / V9-PMU flight-control kit with dual GNSS, RTK expansion and spray-system interfaces.',
 		image: fcImage,
 		imageAlt: 'V9-FMU autopilot flight controller unit',
 	},
 	{
 		name: 'Link & Controller',
 		anchor: 'link-controller',
+		href: categoryInquiryPath('link-controller'),
+		eyebrow: 'Component category',
+		linkLabel: 'Ask about this category',
 		description: 'Radio links and ground controllers for dependable command and telemetry.',
 		image: linkImage,
 		imageAlt: 'G12 handheld ground controller with integrated display and dual antennas',
@@ -35,24 +45,36 @@ const products: Product[] = [
 	{
 		name: 'Propulsion System',
 		anchor: 'propulsion',
+		href: categoryInquiryPath('propulsion'),
+		eyebrow: 'Component category',
+		linkLabel: 'Ask about this category',
 		description: 'Motors, electronic speed controllers and propeller assemblies.',
 		icon: 'propeller',
 	},
 	{
 		name: 'Gimbal Camera',
 		anchor: 'gimbal',
+		href: categoryInquiryPath('gimbal'),
+		eyebrow: 'Component category',
+		linkLabel: 'Ask about this category',
 		description: 'Stabilized imaging payloads for aerial inspection and mapping.',
 		icon: 'camera',
 	},
 	{
 		name: 'Battery & Power',
 		anchor: 'battery-power',
+		href: categoryInquiryPath('battery-power'),
+		eyebrow: 'Component category',
+		linkLabel: 'Ask about this category',
 		description: 'Flight batteries, chargers and power modules for reliable field operation.',
 		icon: 'battery',
 	},
 	{
 		name: 'Spraying System',
 		anchor: 'spraying-system',
+		href: categoryInquiryPath('spraying-system'),
+		eyebrow: 'Component category',
+		linkLabel: 'Ask about this category',
 		description: 'Tanks, pumps, nozzles and flow control for precision application.',
 		icon: 'sprayer',
 	},
@@ -79,18 +101,19 @@ const products: Product[] = [
 
 			<div class="container hero-inner">
 				<div class="hero-copy">
-					<p class="kicker">Slogan</p>
+					<p class="kicker">Agricultural drone components</p>
 					<h1 id="hero-title">
-						Build your Agras drone from
-						<span>cost-effective</span> branding parts in China
+						Agras drone parts,
+						<span>matched to your model.</span>
 					</h1>
 					<p class="hero-lead">
-						Not an Agent in this field. Deliver, Serve, Cooperate. Become your trusted
-						pillar and solid foundation in business.
+						Autopilot, link and controller, propulsion, gimbal camera, power and spraying
+						components. Tell us your drone model and quantity — we'll confirm
+						compatibility, price and lead time.
 					</p>
 					<div class="hero-actions">
-						<a class="btn btn-solid" href="#products">View Products</a>
-						<a class="btn btn-outline" href="#contact">Contact Us</a>
+						<a class="btn btn-solid" href="/contact/">Get a Quote</a>
+						<a class="btn btn-outline" href="#products">Browse Components</a>
 					</div>
 				</div>
 			</div>
@@ -108,19 +131,19 @@ const products: Product[] = [
 							<svg viewBox="0 0 16 16" aria-hidden="true">
 								<path d="M3.2 8.4l3 3 6.6-6.8" />
 							</svg>
-							Original Manufacture Provide
+							One inquiry for multiple component categories
 						</li>
 						<li>
 							<svg viewBox="0 0 16 16" aria-hidden="true">
 								<path d="M3.2 8.4l3 3 6.6-6.8" />
 							</svg>
-							Quick Tech Assistance
+							Compatibility checked against your model
 						</li>
 						<li>
 							<svg viewBox="0 0 16 16" aria-hidden="true">
 								<path d="M3.2 8.4l3 3 6.6-6.8" />
 							</svg>
-							Easy to Build Ready-to-Fly Plane
+							Technical guidance before and after your order
 						</li>
 					</ul>
 				</div>
@@ -129,7 +152,7 @@ const products: Product[] = [
 					{
 						products.map((product) => (
 							<li>
-								<a class="product-card" href={`#${product.anchor}`} id={product.anchor}>
+								<a class="product-card" href={product.href} id={product.anchor}>
 									<div class="product-media">
 										{product.image ? (
 											<Image
@@ -176,11 +199,11 @@ const products: Product[] = [
 										)}
 									</div>
 									<div class="product-body">
-										<p class="product-category">Product Category</p>
+										<p class="product-category">{product.eyebrow}</p>
 										<h3>{product.name}</h3>
 										<p class="product-desc">{product.description}</p>
 										<span class="product-link">
-											Explore category
+											{product.linkLabel}
 											<svg viewBox="0 0 16 16" aria-hidden="true">
 												<path d="M3 8h10M9 4l4 4-4 4" />
 											</svg>
@@ -191,6 +214,94 @@ const products: Product[] = [
 						))
 					}
 				</ul>
+
+				<div class="product-help">
+					<p>
+						<strong>Not sure which version fits?</strong>{' '}
+						Send your drone model and a photo of the part and we'll help identify it.
+					</p>
+					<a href="/contact/">Ask ANTAO <span aria-hidden="true">→</span></a>
+				</div>
+			</div>
+		</section>
+
+		<section class="process" aria-labelledby="process-title">
+			<div class="container">
+				<div class="process-head">
+					<div>
+						<p class="kicker">How it works</p>
+						<h2 id="process-title">From model number to a clear quote</h2>
+					</div>
+					<p>
+						You do not need to know the exact part number. Start with the drone model,
+						the component you need, or a clear photo.
+					</p>
+				</div>
+
+				<ol class="steps">
+					<li>
+						<span class="step-num">01</span>
+						<h3>Send your requirement</h3>
+						<p>Share the drone model, component, quantity and destination country.</p>
+					</li>
+					<li>
+						<span class="step-num">02</span>
+						<h3>We check compatibility</h3>
+						<p>We confirm the right option and ask about anything still unclear.</p>
+					</li>
+					<li>
+						<span class="step-num">03</span>
+						<h3>Get your quote</h3>
+						<p>We reply by email or WhatsApp with price, availability and lead time.</p>
+					</li>
+				</ol>
+
+				<section class="faq" aria-labelledby="faq-title">
+					<div>
+						<p class="kicker">Common questions</p>
+						<h2 id="faq-title">Before you send an inquiry</h2>
+					</div>
+					<div class="faq-list">
+						<details>
+							<summary>Can you help me identify the correct part?</summary>
+							<p>
+								Yes. Send the drone model, the component name if you know it, and a clear
+								photo of the existing part or connector. We'll review it with you before
+								you order.
+							</p>
+						</details>
+						<details>
+							<summary>How do I request a bulk price?</summary>
+							<p>
+								Use the quote form or WhatsApp with the product, quantity and destination
+								country. We'll confirm the available option, price and lead time.
+							</p>
+						</details>
+						<details>
+							<summary>Is a component compatible with my machine?</summary>
+							<p>
+								Compatibility varies by model and version. Share the drone model and a
+								photo of the label or connector, and we'll confirm before you order.
+							</p>
+						</details>
+						<details>
+							<summary>Which drone platforms do you support?</summary>
+							<p>
+								Our current listings focus on Agras-platform components. If your model is
+								not shown, send its model and a photo and we'll check whether we can
+								supply the part.
+							</p>
+						</details>
+					</div>
+				</section>
+
+				<div class="cta-band">
+					<div>
+						<h2>Have a model number or a part photo?</h2>
+						<p>Send it with your destination country and quantity. We'll take it from there.</p>
+					</div>
+					<a class="btn btn-solid" href="/contact/">Request a Quote</a>
+				</div>
 			</div>
 		</section>
 	</main>
@@ -531,6 +642,213 @@ const products: Product[] = [
 		transform: translateX(3px);
 	}
 
+	.product-help {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px 28px;
+		margin-top: 27px;
+		padding: 17px 21px;
+		border: 1px solid #d7e0ed;
+		border-left: 3px solid var(--accent);
+		border-radius: 4px;
+		background: #fff;
+		font-size: 0.89rem;
+		line-height: 1.55;
+		color: var(--muted);
+	}
+
+	.product-help p {
+		margin: 0;
+	}
+
+	.product-help strong {
+		color: var(--navy);
+	}
+
+	.product-help a {
+		flex-shrink: 0;
+		font-size: 0.85rem;
+		font-weight: 700;
+		color: var(--accent);
+	}
+
+	.product-help a:hover {
+		color: var(--accent-dark);
+	}
+
+	.process {
+		padding: 84px 0 90px;
+		background: #fff;
+		border-top: 1px solid var(--line);
+	}
+
+	.process-head {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+		align-items: end;
+		gap: 22px 40px;
+		margin-bottom: 34px;
+	}
+
+	.process-head h2,
+	.faq h2 {
+		margin: 0;
+		max-width: 20ch;
+		font-size: clamp(1.7rem, 2.9vw, 2.3rem);
+		font-weight: 800;
+		line-height: 1.16;
+		letter-spacing: -0.025em;
+		color: var(--navy);
+	}
+
+	.process-head > p {
+		margin: 0;
+		font-size: 0.95rem;
+		line-height: 1.7;
+		color: var(--muted);
+	}
+
+	.steps {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 26px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.steps li {
+		padding-top: 15px;
+		border-top: 1px solid #c5d2e4;
+	}
+
+	.step-num {
+		display: block;
+		margin-bottom: 11px;
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		font-weight: 500;
+		letter-spacing: 0.12em;
+		color: var(--accent);
+	}
+
+	.steps h3 {
+		margin: 0 0 8px;
+		font-size: 1.05rem;
+		font-weight: 750;
+		letter-spacing: -0.01em;
+		color: var(--navy);
+	}
+
+	.steps p {
+		margin: 0;
+		font-size: 0.9rem;
+		line-height: 1.65;
+		color: var(--muted);
+	}
+
+	.faq {
+		display: grid;
+		grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+		align-items: start;
+		gap: 30px 56px;
+		margin-top: 62px;
+		padding-top: 47px;
+		border-top: 1px solid var(--line);
+	}
+
+	.faq h2 {
+		font-size: clamp(1.5rem, 2.35vw, 1.95rem);
+	}
+
+	.faq-list {
+		border-top: 1px solid var(--line);
+	}
+
+	.faq details {
+		border-bottom: 1px solid var(--line);
+	}
+
+	.faq summary {
+		position: relative;
+		padding: 15px 36px 15px 0;
+		cursor: pointer;
+		list-style: none;
+		font-size: 0.93rem;
+		font-weight: 650;
+		line-height: 1.5;
+		color: var(--navy);
+	}
+
+	.faq summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.faq summary::after {
+		content: '+';
+		position: absolute;
+		top: 10px;
+		right: 2px;
+		font-family: var(--font-mono);
+		font-size: 1.3rem;
+		font-weight: 400;
+		line-height: 1.4;
+		color: var(--accent);
+	}
+
+	.faq details[open] summary::after {
+		content: '−';
+	}
+
+	.faq details p {
+		margin: 0;
+		padding: 0 25px 18px 0;
+		font-size: 0.9rem;
+		line-height: 1.7;
+		color: var(--muted);
+	}
+
+	.cta-band {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 22px 36px;
+		margin-top: 52px;
+		padding: 29px 33px;
+		border-radius: 5px;
+		background: linear-gradient(115deg, #0b1a30 0%, #10233f 58%, #17325a 100%);
+		color: #fff;
+	}
+
+	.cta-band h2 {
+		margin: 0 0 6px;
+		font-size: clamp(1.25rem, 2vw, 1.6rem);
+		font-weight: 800;
+		letter-spacing: -0.015em;
+		color: #fff;
+	}
+
+	.cta-band p {
+		margin: 0;
+		font-size: 0.9rem;
+		line-height: 1.6;
+		color: rgba(255, 255, 255, 0.7);
+	}
+
+	.cta-band .btn-solid {
+		background: #ff8a5c;
+		border-color: #ff8a5c;
+		color: #132033;
+	}
+
+	.cta-band .btn-solid:hover {
+		background: #ffa47e;
+		border-color: #ffa47e;
+	}
+
 	@media (max-width: 960px) {
 		.hero-inner {
 			min-height: 540px;
@@ -544,6 +862,12 @@ const products: Product[] = [
 
 		.product-grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.process-head,
+		.faq {
+			grid-template-columns: 1fr;
+			gap: 18px;
 		}
 	}
 
@@ -573,6 +897,20 @@ const products: Product[] = [
 
 		.products {
 			padding: 64px 0 72px;
+		}
+
+		.process {
+			padding: 64px 0 72px;
+		}
+
+		.steps {
+			grid-template-columns: 1fr;
+			gap: 24px;
+		}
+
+		.faq {
+			margin-top: 45px;
+			padding-top: 36px;
 		}
 	}
 

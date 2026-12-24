@@ -1,0 +1,260 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { mailtoHref, site, whatsappHref } from '../data/site';
+---
+
+<BaseLayout
+	title="Contact ANTAO | Request a Price & Lead Time"
+	description="Tell ANTAO your Agras drone model, the component you need and the quantity. Request compatibility advice, price and lead time."
+>
+	<SiteHeader />
+
+	<main>
+		<section class="contact-hero" aria-labelledby="contact-title">
+			<div class="container">
+				<p class="kicker">Contact ANTAO</p>
+				<h1 id="contact-title">Tell us what part you need.</h1>
+				<p class="contact-lead">
+					Share your drone model, the component and quantity. We'll use those details to
+					check compatibility and respond with price, availability and lead time.
+				</p>
+			</div>
+		</section>
+
+		<section class="contact-body" aria-label="Inquiry options">
+			<div class="container contact-layout">
+				<div>
+					<h2 class="section-title">Send an inquiry</h2>
+					<InquiryForm />
+				</div>
+
+				<aside class="contact-aside" aria-labelledby="direct-title">
+					<h2 id="direct-title">Prefer to message directly?</h2>
+					<p>
+						Send a photo or model number on WhatsApp, or email us the details of the part
+						you need.
+					</p>
+
+					<ul class="direct-list">
+						<li>
+							<span>Email</span>
+							<a href={mailtoHref()}>{site.email}</a>
+						</li>
+						<li>
+							<span>WhatsApp</span>
+							<a href={whatsappHref()} target="_blank" rel="noopener noreferrer">
+								{site.whatsappDisplay}
+							</a>
+						</li>
+					</ul>
+
+					<div class="aside-note">
+						<h3>Helpful details</h3>
+						<ul>
+							<li>Drone make and model</li>
+							<li>Component name or a clear photo</li>
+							<li>Quantity and destination country</li>
+						</ul>
+					</div>
+
+					<p class="aside-privacy">
+						We use your details only to respond to your inquiry.{' '}
+						<a href="/privacy/">Read the privacy notice</a>.
+					</p>
+				</aside>
+			</div>
+		</section>
+	</main>
+
+	<SiteFooter />
+</BaseLayout>
+
+<style>
+	.contact-hero {
+		padding: clamp(56px, 7vw, 88px) 0 clamp(52px, 6vw, 72px);
+		background: linear-gradient(115deg, #0b1a30 0%, #10233f 58%, #17325a 100%);
+		color: #fff;
+	}
+
+	.kicker {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		margin: 0 0 16px;
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		font-weight: 500;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+		color: #ff9b70;
+	}
+
+	.kicker::before {
+		content: '';
+		width: 24px;
+		height: 1px;
+		background: currentColor;
+	}
+
+	.contact-hero h1 {
+		max-width: 16ch;
+		margin: 0;
+		font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+		font-weight: 800;
+		line-height: 1.07;
+		letter-spacing: -0.03em;
+		color: #fff;
+	}
+
+	.contact-lead {
+		max-width: 58ch;
+		margin: 20px 0 0;
+		font-size: 1.02rem;
+		line-height: 1.7;
+		color: rgba(255, 255, 255, 0.76);
+	}
+
+	.contact-body {
+		padding: clamp(48px, 6vw, 80px) 0 clamp(64px, 8vw, 100px);
+		background: var(--bg);
+	}
+
+	.contact-layout {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(250px, 315px);
+		align-items: start;
+		gap: 44px;
+	}
+
+	.section-title {
+		margin: 0 0 20px;
+		font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+		font-weight: 800;
+		letter-spacing: -0.02em;
+		color: var(--navy);
+	}
+
+	.contact-aside {
+		padding-top: 5px;
+	}
+
+	.contact-aside h2 {
+		margin: 0 0 12px;
+		font-size: 1.25rem;
+		font-weight: 800;
+		line-height: 1.25;
+		letter-spacing: -0.015em;
+		color: var(--navy);
+	}
+
+	.contact-aside > p {
+		margin: 0;
+		font-size: 0.9rem;
+		line-height: 1.65;
+		color: var(--muted);
+	}
+
+	.direct-list {
+		list-style: none;
+		margin: 22px 0 26px;
+		padding: 0;
+		border-top: 1px solid var(--line);
+	}
+
+	.direct-list li {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		padding: 13px 0;
+		border-bottom: 1px solid var(--line);
+	}
+
+	.direct-list span {
+		font-family: var(--font-mono);
+		font-size: 0.63rem;
+		font-weight: 500;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--muted);
+	}
+
+	.direct-list a {
+		overflow-wrap: anywhere;
+		font-size: 0.94rem;
+		font-weight: 650;
+		color: var(--navy);
+		text-decoration: underline;
+		text-decoration-color: #b9c6dc;
+		text-underline-offset: 3px;
+	}
+
+	.direct-list a:hover {
+		color: var(--accent);
+	}
+
+	.aside-note {
+		padding: 20px 22px 22px;
+		border: 1px solid var(--line);
+		border-radius: 6px;
+		background: #fff;
+	}
+
+	.aside-note h3 {
+		margin: 0 0 12px;
+		font-size: 0.92rem;
+		font-weight: 700;
+		color: var(--navy);
+	}
+
+	.aside-note ul {
+		display: grid;
+		gap: 7px;
+		margin: 0;
+		padding-left: 18px;
+		font-size: 0.86rem;
+		line-height: 1.5;
+		color: var(--muted);
+	}
+
+	.aside-note li::marker {
+		color: var(--accent);
+	}
+
+	.aside-privacy,
+	.contact-aside .aside-privacy {
+		margin-top: 18px;
+		font-size: 0.78rem;
+		line-height: 1.6;
+		color: var(--muted);
+	}
+
+	.aside-privacy a {
+		color: var(--accent);
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+
+	@media (max-width: 900px) {
+		.contact-layout {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 44px;
+		}
+
+		.contact-aside {
+			max-width: 640px;
+		}
+	}
+
+	@media (max-width: 620px) {
+		.contact-hero h1 {
+			font-size: clamp(2rem, 10vw, 2.7rem);
+		}
+
+		.contact-layout {
+			gap: 38px;
+		}
+	}
+</style>

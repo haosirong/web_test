@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+---
+
+<BaseLayout
+	title="Inquiry received | ANTAO"
+	description="Thank you for contacting ANTAO."
+	noindex
+>
+	<SiteHeader />
+
+	<main>
+		<section class="thanks" aria-labelledby="thanks-title">
+			<div class="container thanks-inner">
+				<p class="kicker">Inquiry received</p>
+				<h1 id="thanks-title">Thanks — we've received your inquiry.</h1>
+				<p class="thanks-lead">
+					We'll reply using the email address or WhatsApp number you gave us. If you have
+					more details to add, send them with your original message.
+				</p>
+				<div class="thanks-actions">
+					<a class="btn btn-primary" href="/">Back to home</a>
+					<a class="btn btn-secondary" href="/#products">Browse components</a>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<SiteFooter />
+</BaseLayout>
+
+<style>
+	.thanks {
+		display: grid;
+		min-height: 61vh;
+		place-items: center;
+		padding: clamp(64px, 9vw, 112px) 0;
+		background:
+			radial-gradient(circle at 88% 14%, rgba(255, 138, 92, 0.16), transparent 28%),
+			var(--navy-deep);
+		color: #fff;
+	}
+
+	.thanks-inner {
+		max-width: 760px;
+		margin-inline: auto;
+		text-align: center;
+	}
+
+	.kicker {
+		margin: 0 0 16px;
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		font-weight: 500;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+		color: #ff9b70;
+	}
+
+	.thanks h1 {
+		margin: 0;
+		font-size: clamp(2.05rem, 4.4vw, 3.35rem);
+		font-weight: 800;
+		line-height: 1.1;
+		letter-spacing: -0.03em;
+	}
+
+	.thanks-lead {
+		max-width: 56ch;
+		margin: 20px auto 0;
+		font-size: 1rem;
+		line-height: 1.7;
+		color: rgba(255, 255, 255, 0.72);
+	}
+
+	.thanks-actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 12px;
+		margin-top: 32px;
+	}
+
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		height: 46px;
+		padding: 0 23px;
+		border: 1px solid transparent;
+		border-radius: 3px;
+		font-size: 0.9rem;
+		font-weight: 650;
+	}
+
+	.btn-primary {
+		background: #ff8a5c;
+		border-color: #ff8a5c;
+		color: #132033;
+	}
+
+	.btn-primary:hover {
+		background: #ffa47e;
+	}
+
+	.btn-secondary {
+		border-color: rgba(255, 255, 255, 0.4);
+		color: #fff;
+	}
+
+	.btn-secondary:hover {
+		border-color: #fff;
+		background: rgba(255, 255, 255, 0.08);
+	}
+
+	@media (max-width: 620px) {
+		.thanks-actions {
+			align-items: stretch;
+			flex-direction: column;
+		}
+	}
+</style>

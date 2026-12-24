@@ -1,0 +1,319 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { categoryInquirySubjects } from '../data/products';
+---
+
+<BaseLayout
+	title="About ANTAO | Agras Drone Component Supply"
+	description="ANTAO supplies components for Agras-platform agricultural drones and helps buyers confirm compatibility, sourcing and technical support before they order."
+>
+	<SiteHeader />
+
+	<main>
+		<section class="about-hero" aria-labelledby="about-title">
+			<div class="container about-hero-inner">
+				<div>
+					<p class="kicker">About ANTAO</p>
+					<h1 id="about-title">A practical sourcing partner for Agras-platform components.</h1>
+				</div>
+				<p class="about-lead">
+					ANTAO helps repair shops, integrators, dealers and operators source agricultural
+					drone components. Our role is to make compatibility, sourcing and technical
+					questions easier to resolve before an order is placed.
+				</p>
+			</div>
+		</section>
+
+		<section class="about-body" aria-label="About ANTAO's services">
+			<div class="container">
+				<div class="about-grid">
+					<div>
+						<p class="kicker dark-kicker">What we supply</p>
+						<h2>Parts for the build, repair and operation of Agras drones</h2>
+						<p>
+							We cover the major component groups used across Agras-platform aircraft.
+							Share the model and the part you need; we'll confirm the available option
+							and what is included.
+						</p>
+						<ul class="category-list">
+							{categoryInquirySubjects.map((category) => <li>{category.label}</li>)}
+							<li>Featured autopilot: VK V9 Flight Controller</li>
+						</ul>
+					</div>
+
+					<div class="about-callout">
+						<p class="callout-label">Our approach</p>
+						<p>
+							We work with manufacturing partners in China's agricultural drone supply
+							chain. We keep the conversation direct: tell us the model, the quantity
+							and the destination country, and we'll confirm the right option with you.
+						</p>
+					</div>
+				</div>
+
+				<section class="support" aria-labelledby="support-title">
+					<div>
+						<p class="kicker dark-kicker">Support</p>
+						<h2 id="support-title">Help before and after the order</h2>
+					</div>
+					<div class="support-grid">
+						<article>
+							<h3>Before you buy</h3>
+							<p>
+								Send a model number, a clear photo or a description of the fault. We
+								check the part against your drone model and confirm what you need.
+							</p>
+						</article>
+						<article>
+							<h3>During setup</h3>
+							<p>
+								Technical guidance is available for compatibility, wiring, configuration
+								and troubleshooting questions. Where a case needs manufacturer input,
+								we coordinate the conversation.
+							</p>
+						</article>
+						<article>
+							<h3>After delivery</h3>
+							<p>
+								Have a question about the part you received? Contact us with your order
+								details and photos so we can review it with you.
+							</p>
+						</article>
+					</div>
+				</section>
+
+				<div class="about-cta">
+					<div>
+						<h2>Have a model number or a photo?</h2>
+						<p>Send it to us and we'll help identify the right component.</p>
+					</div>
+					<a class="btn" href="/contact/">Get a Quote</a>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<SiteFooter />
+</BaseLayout>
+
+<style>
+	.about-hero {
+		padding: clamp(56px, 7vw, 90px) 0;
+		background: var(--navy-deep);
+		color: #fff;
+	}
+
+	.about-hero-inner {
+		display: grid;
+		grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+		align-items: end;
+		gap: 28px 60px;
+	}
+
+	.kicker {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		margin: 0 0 16px;
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		font-weight: 500;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+		color: #ff9b70;
+	}
+
+	.kicker::before {
+		content: '';
+		width: 24px;
+		height: 1px;
+		background: currentColor;
+	}
+
+	.about-hero h1 {
+		max-width: 17ch;
+		margin: 0;
+		font-size: clamp(1.9rem, 3.9vw, 3.25rem);
+		font-weight: 800;
+		line-height: 1.1;
+		letter-spacing: -0.03em;
+	}
+
+	.about-lead {
+		margin: 0 0 5px;
+		font-size: 1rem;
+		line-height: 1.75;
+		color: rgba(255, 255, 255, 0.72);
+	}
+
+	.about-body {
+		padding: clamp(54px, 7vw, 90px) 0;
+		background: #fff;
+	}
+
+	.about-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+		align-items: start;
+		gap: 38px 64px;
+	}
+
+	.dark-kicker {
+		color: var(--accent);
+	}
+
+	.about-body h2 {
+		margin: 0;
+		max-width: 24ch;
+		font-size: clamp(1.55rem, 2.6vw, 2.25rem);
+		font-weight: 800;
+		line-height: 1.17;
+		letter-spacing: -0.025em;
+		color: var(--navy);
+	}
+
+	.about-body p {
+		max-width: 64ch;
+		margin: 16px 0 0;
+		font-size: 0.96rem;
+		line-height: 1.75;
+		color: var(--muted);
+	}
+
+	.category-list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 9px;
+		margin: 25px 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.category-list li {
+		padding: 7px 11px;
+		border: 1px solid #d5deeb;
+		border-radius: 3px;
+		background: var(--bg);
+		font-size: 0.83rem;
+		font-weight: 600;
+		color: var(--navy);
+	}
+
+	.about-callout {
+		padding: 25px 27px;
+		border-left: 3px solid var(--accent);
+		background: var(--bg);
+	}
+
+	.callout-label {
+		margin: 0 !important;
+		font-family: var(--font-mono);
+		font-size: 0.66rem !important;
+		font-weight: 500;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--accent) !important;
+	}
+
+	.about-callout p:not(.callout-label) {
+		margin-top: 10px;
+		font-size: 0.9rem !important;
+		line-height: 1.7 !important;
+	}
+
+	.support {
+		display: grid;
+		grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+		gap: 38px 60px;
+		margin-top: clamp(50px, 7vw, 86px);
+		padding-top: clamp(42px, 6vw, 66px);
+		border-top: 1px solid var(--line);
+	}
+
+	.support-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 26px;
+	}
+
+	.support h3 {
+		margin: 0;
+		font-size: 1rem;
+		font-weight: 750;
+		letter-spacing: -0.01em;
+		color: var(--navy);
+	}
+
+	.support-grid p {
+		margin-top: 9px;
+		font-size: 0.86rem;
+		line-height: 1.65;
+	}
+
+	.about-cta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 20px 36px;
+		margin-top: clamp(50px, 7vw, 82px);
+		padding: 27px 30px;
+		border-radius: 5px;
+		background: var(--navy);
+		color: #fff;
+	}
+
+	.about-cta h2 {
+		font-size: clamp(1.26rem, 2vw, 1.6rem);
+		color: #fff;
+	}
+
+	.about-cta p {
+		margin-top: 5px;
+		font-size: 0.9rem;
+		color: rgba(255, 255, 255, 0.7);
+	}
+
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		height: 46px;
+		padding: 0 23px;
+		border-radius: 3px;
+		background: #ff8a5c;
+		color: #132033;
+		font-size: 0.9rem;
+		font-weight: 700;
+	}
+
+	.btn:hover {
+		background: #ffa47e;
+	}
+
+	@media (max-width: 900px) {
+		.about-hero-inner,
+		.about-grid,
+		.support {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.support-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 620px) {
+		.support-grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.about-cta {
+			align-items: flex-start;
+			flex-direction: column;
+		}
+	}
+</style>

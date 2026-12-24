@@ -1,22 +1,50 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/logo.png';
+import { mailtoHref, site, whatsappHref } from '../data/site';
+
+const year = new Date().getFullYear();
 ---
 
-<footer class="site-footer" id="contact">
-	<div class="container footer-inner">
-		<a class="brand brand-footer" href="/" aria-label="ANTAO home">
-			<Image
-				class="brand-logo"
-				src={logo}
-				alt="ANTAO logo"
-				widths={[48, 96, 192]}
-				sizes="44px"
-				loading="lazy"
-			/>
-			<span class="brand-word">ANTAO</span>
-		</a>
-		<p class="footer-tagline">Branding Drone Components Going Global</p>
+<footer class="site-footer">
+	<div class="container">
+		<div class="footer-top">
+			<div class="footer-brand">
+				<a class="brand brand-footer" href="/" aria-label="ANTAO home">
+					<Image
+						class="brand-logo"
+						src={logo}
+						alt="ANTAO logo"
+						widths={[48, 96, 192]}
+						sizes="44px"
+						loading="lazy"
+					/>
+					<span class="brand-word">ANTAO</span>
+				</a>
+				<p class="footer-tagline">Agras-platform drone components and technical support.</p>
+			</div>
+
+			<nav class="footer-col footer-nav" aria-label="Footer navigation">
+				<p class="footer-heading">Explore</p>
+				<a href="/#products">Products</a>
+				<a href="/about/">About ANTAO</a>
+				<a href="/contact/">Get a quote</a>
+				<a href="/privacy/">Privacy notice</a>
+			</nav>
+
+			<div class="footer-col footer-contact">
+				<p class="footer-heading">Talk to us</p>
+				<a href={mailtoHref()}>{site.email}</a>
+				<a href={whatsappHref()} target="_blank" rel="noopener noreferrer">
+					WhatsApp · {site.whatsappDisplay}
+				</a>
+			</div>
+		</div>
+
+		<div class="footer-bottom">
+			<p>© {year} ANTAO. All rights reserved.</p>
+			<p>Component availability and compatibility are confirmed for each inquiry.</p>
+		</div>
 	</div>
 </footer>
 
@@ -25,16 +53,20 @@ import logo from '../assets/logo.png';
 		background: var(--navy-deep);
 		border-top: 1px solid #1a3254;
 		color: #fff;
-		scroll-margin-top: 72px;
 	}
 
-	.footer-inner {
+	.footer-top {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: center;
+		align-items: flex-start;
 		justify-content: space-between;
-		gap: 14px 32px;
-		padding: 34px 0;
+		gap: 32px 56px;
+		padding: 48px 0 38px;
+	}
+
+	.footer-brand {
+		flex: 1 1 280px;
+		max-width: 360px;
 	}
 
 	.brand-footer {
@@ -42,15 +74,78 @@ import logo from '../assets/logo.png';
 	}
 
 	.footer-tagline {
-		margin: 0;
+		max-width: 34ch;
+		margin: 12px 0 0;
 		font-size: 0.9rem;
+		line-height: 1.6;
 		color: rgba(226, 235, 246, 0.68);
 	}
 
+	.footer-col {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 9px;
+		font-size: 0.86rem;
+		color: rgba(226, 235, 246, 0.74);
+	}
+
+	.footer-heading {
+		margin: 0 0 4px;
+		font-family: var(--font-mono);
+		font-size: 0.66rem;
+		font-weight: 500;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: #ff9b70;
+	}
+
+	.footer-col a {
+		transition: color 0.18s ease;
+	}
+
+	.footer-col a:hover {
+		color: #fff;
+	}
+
+	.footer-bottom {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 8px 24px;
+		padding: 20px 0 28px;
+		border-top: 1px solid rgba(255, 255, 255, 0.11);
+		font-size: 0.76rem;
+		color: rgba(226, 235, 246, 0.5);
+	}
+
+	.footer-bottom p {
+		margin: 0;
+	}
+
 	@media (max-width: 620px) {
-		.footer-inner {
+		.footer-top {
 			flex-direction: column;
-			align-items: flex-start;
+			gap: 28px;
+			padding-top: 40px;
+		}
+
+		.footer-brand {
+			flex: none;
+		}
+
+		.footer-col {
+			width: 100%;
+		}
+
+		.footer-bottom {
+			flex-direction: column;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.footer-col a {
+			transition: none;
 		}
 	}
 </style>
